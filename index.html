@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 2011 Jupiter Incident — Recovered Files</title>
+<meta name="description" content="A found-footage horror game. Five recovered bodycam files from the ODYSSEY 9 on Europa. One survivor. $5 for Windows.">
+<meta property="og:title" content="The 2011 Jupiter Incident">
+<meta property="og:description" content="Five recovered files. One survivor. A found-footage horror game for Windows.">
+<meta property="og:image" content="img/share.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/VT323-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<canvas id="grain" aria-hidden="true"></canvas>
+<div class="scan" aria-hidden="true"></div>
+<div class="vig" aria-hidden="true"></div>
+
+<!-- the always-on camera read-out -->
+<header class="osd" aria-hidden="true">
+  <div class="osd-l"><span class="rec"></span> REC <span class="osd-dim">// FILE J-11</span></div>
+  <div class="osd-c" id="osd-room">ARCHIVE TERMINAL</div>
+  <div class="osd-r" id="osd-clock">2011-07-14 23:29:00</div>
+</header>
+<nav class="nav">
+  <a href="#top" class="nav-logo">J-11</a>
+  <div class="nav-links">
+    <a href="#files">FILES</a>
+    <a href="#kies">THE KIES</a>
+    <a href="#holdout">HOLDOUT</a>
+    <a href="#trailer">TRAILER</a>
+    <a href="#buy" class="nav-buy" data-buy>BUY <span data-price>$5</span></a>
+  </div>
+</nav>
+<div class="tape" aria-hidden="true"><i id="tape-bar"></i><span id="tape-count">00:00:00</span></div>
+
+<!-- boot sequence -->
+<div class="boot" id="boot" aria-hidden="true">
+  <pre id="boot-text"></pre>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" data-room="ARCHIVE TERMINAL">
+    <div class="hero-bg" data-parallax="0.35"><img src="img/hero.jpg" alt=""></div>
+    <div class="hero-in">
+      <div class="h-kicker type" data-type="RECOVERED FILES // J-11">RECOVERED FILES // J-11</div>
+      <h1 class="h-title">
+        <span class="h-small">THE 2011</span>
+        <span class="h-big glitch" data-text="JUPITER">JUPITER</span>
+        <span class="h-big glitch" data-text="INCIDENT">INCIDENT</span>
+      </h1>
+      <p class="h-lead">Europa. July 14, 2011. The ODYSSEY 9 sent five camera feeds home before it went silent.<br>Only one crew member came back.</p>
+      <div class="h-actions">
+        <a class="btn btn-main" href="#buy" data-buy><span class="btn-arrow">&#9654;</span> <span data-buy-label>BUY NOW — $5</span></a>
+        <a class="btn btn-ghost" href="#trailer">WATCH THE FOOTAGE</a>
+      </div>
+      <div class="h-meta"><span data-launch-line>WINDOWS · FIRST-PERSON · FOUND FOOTAGE</span></div>
+    </div>
+    <div class="scroll-cue">SCROLL TO REVIEW THE FILES<i></i></div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true"><div class="mq-track">
+    <span>NO SIGNAL</span><b>·</b><span>DECEASED</span><b>·</b><span>UNEXPLAINED</span><b>·</b><span>DECEASED</span><b>·</b><span class="mq-hi">SURVIVOR</span><b>·</b>
+    <span>NO SIGNAL</span><b>·</b><span>DECEASED</span><b>·</b><span>UNEXPLAINED</span><b>·</b><span>DECEASED</span><b>·</b><span class="mq-hi">SURVIVOR</span><b>·</b>
+  </div></div>
+
+  <!-- INTRO STATEMENT -->
+  <section class="statement" data-room="BRIEFING">
+    <p class="big-line reveal-words">Everything you see was recorded by the crew. Bodycams. Helmet cams. Security feeds. Nobody was meant to watch it.</p>
+  </section>
+
+  <!-- THE FILES: a sticky camera monitor that changes feed as you scroll -->
+  <section class="files" id="files" data-room="FILE SELECT">
+    <div class="files-sticky">
+      <div class="monitor">
+        <div class="mon-screen">
+          <img class="mon-img on" data-feed="0" src="img/cam-alya.jpg" alt="Alya's helmet camera on the ice of Europa">
+          <img class="mon-img" data-feed="1" src="img/cam-daryl.jpg" alt="Daryl's bodycam on the lower deck">
+          <img class="mon-img" data-feed="2" src="img/cam-joe.jpg" alt="Joe's bodycam in the ducts">
+          <img class="mon-img" data-feed="3" src="img/cam-forest.jpg" alt="Forest's bodycam on the flight deck">
+          <img class="mon-img" data-feed="4" src="img/cam-case.jpg" alt="Case's bodycam with the gun">
+          <div class="mon-static" id="mon-static"></div>
+          <div class="mon-hud">
+            <span class="mon-cam" id="mon-cam">EVA-1 HELMET CAM</span>
+            <span class="mon-time" id="mon-time">23:29 UTC</span>
+          </div>
+        </div>
+        <div class="mon-feeds">
+          <span class="on">01</span><span>02</span><span>03</span><span>04</span><span>05</span>
+        </div>
+      </div>
+      <div class="file-texts">
+        <div class="ft-head">
+          <div class="sec-kicker">FIVE RECOVERED FILES</div>
+          <div class="ft-note">They overlap in time. Play them in any order.</div>
+        </div>
+        <article class="ft on" data-feed="0">
+          <div class="ft-num">FILE 01 · 23:29 UTC</div>
+          <h2>ALYA VOSS</h2>
+          <div class="ft-role">MISSION SPECIALIST · XENOBIOLOGY</div>
+          <p>Out on the ice with the drill when something under it starts to move. Get back to the ship before the airlock gives out.</p>
+          <div class="status">NO SIGNAL</div>
+        </article>
+        <article class="ft" data-feed="1">
+          <div class="ft-num">FILE 02 · 23:44 UTC</div>
+          <h2>DARYL WENDLESSON JR.</h2>
+          <div class="ft-role">FLIGHT ENGINEER</div>
+          <p>The power is out and the hatch is open. Go down to the lower deck alone and bring the ship back to life.</p>
+          <div class="status">DECEASED</div>
+        </article>
+        <article class="ft" data-feed="2">
+          <div class="ft-num">FILE 03 · 23:58 UTC</div>
+          <h2>JOE BARTELL</h2>
+          <div class="ft-role">SYSTEMS ENGINEER</div>
+          <p>Daryl stopped answering. Crawl through the ducts to find him, and don't answer the voice that calls your name.</p>
+          <div class="status">UNEXPLAINED</div>
+        </article>
+        <article class="ft" data-feed="3">
+          <div class="ft-num">FILE 04 · 00:19 UTC</div>
+          <h2>FOREST WALDERSON</h2>
+          <div class="ft-role">COMMANDER</div>
+          <p>The flight deck. A mayday nobody hears, a wall of cameras, a door board that keeps changing, and engines that won't start.</p>
+          <div class="status">DECEASED</div>
+        </article>
+        <article class="ft" data-feed="4">
+          <div class="ft-num">FILE 05 · 00:31 UTC</div>
+          <h2>CASE NEWLAND</h2>
+          <div class="ft-role">PILOT</div>
+          <p>The last one standing. Find the gun, get to the escape pod, and get off Europa before the big one comes up through the ice.</p>
+          <div class="status status-hi">SURVIVOR</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE KIES -->
+  <section class="kies" id="kies" data-room="SPECIMEN LOG">
+    <div class="kies-img" data-parallax="-0.12"><img src="img/kies.jpg" alt="Kies floating in the main deck of the ship"></div>
+    <div class="kies-in">
+      <div class="sec-kicker">SPECIMEN LOG</div>
+      <h2 class="sec-title reveal">THE KIES</h2>
+      <p class="reveal">They look like keys. They float upright. Each one has a still, human-like face in it. They don't blink.</p>
+      <p class="reveal">They hunt in packs, come through the vents and up through the ice, and they <em>chant</em>. When the chant fills up, they all come at once.</p>
+      <ul class="kie-list reveal">
+        <li><b>KIE</b><span>the ordinary one</span></li>
+        <li><b>SKELETON</b><span>thin and fast</span></li>
+        <li><b>LEAPER</b><span>lunges from far away</span></li>
+        <li><b>RING</b><span>splits in three</span></li>
+        <li><b>IRON</b><span>armoured, hits hard</span></li>
+        <li><b>MASTER KIE</b><span>you'll know it when you see it</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- HOLDOUT -->
+  <section class="holdout" id="holdout" data-room="HOLDOUT">
+    <div class="ho-head">
+      <div class="sec-kicker">ENDLESS MODE</div>
+      <h2 class="sec-title reveal">HOLDOUT</h2>
+      <p class="reveal">Case, the Gatling and wave after wave. Boss waves, blackouts, the chant and new weapons. How long can you hold?</p>
+    </div>
+    <div class="ho-strip" id="ho-strip">
+      <figure><img src="img/holdout-1.jpg" alt="A boss wave in HOLDOUT" loading="lazy"><figcaption>WAVE 05 · IRON PACK</figcaption></figure>
+      <figure><img src="img/holdout-2.jpg" alt="The blackout wave" loading="lazy"><figcaption>WAVE 07 · BLACKOUT</figcaption></figure>
+      <figure><img src="img/holdout-3.jpg" alt="The Master Kie" loading="lazy"><figcaption>WAVE 10 · MASTER KIE</figcaption></figure>
+      <figure><img src="img/holdout-4.jpg" alt="The frenzy" loading="lazy"><figcaption>WAVE 12 · FRENZY</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- TRAILER -->
+  <section class="trailer" id="trailer" data-room="PLAYBACK">
+    <div class="sec-kicker center">PLAYBACK</div>
+    <h2 class="sec-title center reveal">THE FOOTAGE</h2>
+    <div class="player" id="player">
+      <div class="player-wait" id="player-wait">
+        <div class="pw-bars"></div>
+        <div class="pw-text"><span class="blink">●</span> FEED INCOMING</div>
+        <div class="pw-sub">TRAILER DECLASSIFIED SOON</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" data-room="EVIDENCE">
+    <div class="sec-kicker">EVIDENCE</div>
+    <div class="g-grid">
+      <figure class="g-a reveal"><img src="img/g1.jpg" alt="" loading="lazy"><figcaption>EV-0101</figcaption></figure>
+      <figure class="g-b reveal"><img src="img/g2.jpg" alt="" loading="lazy"><figcaption>EV-0102</figcaption></figure>
+      <figure class="g-c reveal"><img src="img/g3.jpg" alt="" loading="lazy"><figcaption>EV-0103</figcaption></figure>
+      <figure class="g-d reveal"><img src="img/g4.jpg" alt="" loading="lazy"><figcaption>EV-0104</figcaption></figure>
+      <figure class="g-e reveal"><img src="img/g5.jpg" alt="" loading="lazy"><figcaption>EV-0105</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="feats" data-room="SPECIFICATIONS">
+    <div class="feat reveal"><div class="f-n">05</div><div class="f-t">PLAYABLE CREW</div><p>Five stories that overlap in the same hour, each with its own weapons.</p></div>
+    <div class="feat reveal"><div class="f-n">∞</div><div class="f-t">ENDLESS HOLDOUT</div><p>Waves, bosses, blackouts and upgrades. Beat your best run.</p></div>
+    <div class="feat reveal"><div class="f-n">B/W</div><div class="f-t">REAL CAMERA LOOK</div><p>Grain, scanlines and fisheye. Every frame looks like recovered footage.</p></div>
+    <div class="feat reveal"><div class="f-n">VOX</div><div class="f-t">VOICED CREW</div><p>Walkie-talkies, alarms and a crew that sounds scared because they are.</p></div>
+  </section>
+
+  <!-- BUY -->
+  <section class="buy" id="buy" data-room="REQUISITION">
+    <div class="buy-card reveal">
+      <div class="sec-kicker center">REQUISITION FORM J-11</div>
+      <h2 class="buy-title">THE 2011 JUPITER INCIDENT</h2>
+      <div class="buy-price"><span data-price>$5</span><small>ONE-TIME · YOURS TO KEEP</small></div>
+      <div class="countdown" id="countdown" hidden>
+        <div><b id="cd-d">0</b><span>DAYS</span></div><div><b id="cd-h">00</b><span>HRS</span></div><div><b id="cd-m">00</b><span>MIN</span></div><div><b id="cd-s">00</b><span>SEC</span></div>
+      </div>
+      <a class="btn btn-main btn-big" href="#buy" data-buy><span class="btn-arrow">&#9654;</span> <span data-buy-label>BUY NOW — $5</span></a>
+      <div class="buy-small" data-buy-note>Secure checkout by Stripe. Your private download link is emailed to you within 24 hours.</div>
+      <ul class="specs">
+        <li><span>SYSTEM</span>Windows 10 or 11, 64-bit</li>
+        <li><span>GRAPHICS</span>Best with a graphics card of its own</li>
+        <li><span>DOWNLOAD</span>About 200 MB · 420 MB on disk</li>
+        <li><span>MODES</span>Story (5 files) · Holdout (endless)</li>
+        <li><span>BEST WITH</span>Headphones, lights off</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" data-room="QUESTIONS">
+    <div class="sec-kicker">QUESTIONS</div>
+    <details><summary>How do I get the game after I pay?</summary><p>Stripe emails you a receipt right away. Then you get a private download link by email, sent to the address you paid with, within 24 hours. The download is a .zip file of about 200 MB: unpack it first (right-click, <b>Extract All</b>), then open the folder and start the game. Nothing is installed.</p></details>
+    <details><summary>Windows says "Windows protected your PC". Is that normal?</summary><p>Yes. Windows shows that for games from small studios that aren't on its list yet. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
+    <details><summary>Google Drive says it can't scan the file for viruses. Is that normal?</summary><p>Yes. Drive says that about every file this big. Click <b>Download anyway</b>.</p></details>
+    <details><summary>Will it run on my computer?</summary><p>It needs Windows 10 or 11 (64-bit), a keyboard and a mouse. It was built and tested on a gaming PC and runs best with a graphics card of its own. On a slower computer it lowers its picture quality by itself and tells you. If it doesn't run for you, write to us.</p></details>
+    <details><summary>Is it scary?</summary><p>It's found-footage horror: dark rooms, things that move when you aren't looking, and loud moments. Not for young kids.</p></details>
+    <details><summary>Mac or phone?</summary><p>Windows only for now.</p></details>
+    <details><summary>Were AI tools used to make it?</summary><p>Yes. The game was written and built with AI tools, and the crew's voices are synthetic (text-to-speech), not actors.</p></details>
+    <details><summary>Something isn't working. Can I get help?</summary><p data-contact-line>Write to us and we'll sort it out or refund you.</p></details>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-title">THE 2011 JUPITER INCIDENT</div>
+  <div class="foot-links"><a href="#buy" data-buy>BUY</a><a href="" data-tiktok hidden>TIKTOK</a><a href="" data-contact hidden>CONTACT</a></div>
+  <p class="foot-legal">A work of fiction based on an internet meme. Not affiliated with NASA or any real person.<br>END OF RECORDING</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
