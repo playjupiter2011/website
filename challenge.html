@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Creator Challenge — The 2011 Jupiter Incident</title>
+<meta name="description" content="Make videos about a found-footage horror game. The five creators with the most views get their own referral code. Whoever sells the most copies wins $1,000.">
+<meta property="og:title" content="The Creator Challenge — The 2011 Jupiter Incident">
+<meta property="og:description" content="Five creators. One horror game. Whoever sells the most copies wins.">
+<meta property="og:image" content="img/share.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/VT323-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/challenge.css">
+</head>
+<body>
+<canvas id="grain" aria-hidden="true"></canvas>
+<div class="scan" aria-hidden="true"></div>
+<div class="vig" aria-hidden="true"></div>
+
+<!-- the always-on camera read-out -->
+<header class="osd" aria-hidden="true">
+  <div class="osd-l"><span class="rec"></span> REC <span class="osd-dim">// OPEN CALL C-01</span></div>
+  <div class="osd-c" id="osd-phase">RECRUITMENT TERMINAL</div>
+  <div class="osd-r" id="osd-clock">&nbsp;</div>
+</header>
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-logo" aria-label="The 2011 Jupiter Incident, home">J-11</a>
+  <div class="nav-links">
+    <a href="#how">HOW IT WORKS</a>
+    <a href="#five">THE FIVE</a>
+    <a href="#pack">THE PACK</a>
+    <a href="#rules">RULES</a>
+    <a href="#pack" class="nav-buy" data-pack target="_blank" rel="noopener">GET THE PACK</a>
+  </div>
+</nav>
+<div class="draft-bar" id="draft-bar" hidden>DRAFT // NOT ANNOUNCED YET // DETAILS MAY CHANGE</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero ch-hero">
+    <div class="hero-bg"><video id="loop" autoplay muted loop playsinline preload="auto" poster="img/kies.jpg"><source src="media/challenge-loop.mp4" type="video/mp4"></video></div>
+    <div class="hero-in">
+      <div class="h-kicker type" data-type="OPEN CALL // CREATORS WANTED">OPEN CALL // CREATORS WANTED</div>
+      <h1 class="h-title">
+        <span class="h-small">THE</span>
+        <span class="h-big ch-big glitch" data-text="CREATOR">CREATOR</span>
+        <span class="h-big ch-big glitch" data-text="CHALLENGE">CHALLENGE</span>
+      </h1>
+      <p class="ch-prize-line"><span data-c="prizeLead">WIN</span> <b data-c="prize">$1,000</b></p>
+      <p class="h-lead">Make videos about a found-footage horror game. The five creators with the most views each get their own referral code. Whoever sells the most copies takes the money.</p>
+      <div class="h-actions">
+        <a class="btn btn-main" href="#pack" data-pack target="_blank" rel="noopener"><span class="btn-arrow">&#9654;</span> GET THE FREE CLIP PACK</a>
+        <a class="btn btn-ghost" href="#how">HOW IT WORKS</a>
+      </div>
+      <div class="ch-count" id="count" hidden>
+        <div class="ch-count-label" id="count-label">ENTRIES CLOSE IN</div>
+        <div class="countdown">
+          <div><b id="cd-d">0</b><span>DAYS</span></div>
+          <div><b id="cd-h">00</b><span>HRS</span></div>
+          <div><b id="cd-m">00</b><span>MIN</span></div>
+          <div><b id="cd-s">00</b><span>SEC</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue">SCROLL<i></i></div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true"><div class="mq-track">
+    <span>ENTER</span><b>·</b><span>TOP FIVE</span><b>·</b><span>SELL</span><b>·</b><span class="mq-hi">WIN <i data-c="prize">$1,000</i></span><b>·</b>
+    <span>ENTER</span><b>·</b><span>TOP FIVE</span><b>·</b><span>SELL</span><b>·</b><span class="mq-hi">WIN <i data-c="prize">$1,000</i></span><b>·</b>
+    <span>ENTER</span><b>·</b><span>TOP FIVE</span><b>·</b><span>SELL</span><b>·</b><span class="mq-hi">WIN <i data-c="prize">$1,000</i></span><b>·</b>
+    <span>ENTER</span><b>·</b><span>TOP FIVE</span><b>·</b><span>SELL</span><b>·</b><span class="mq-hi">WIN <i data-c="prize">$1,000</i></span><b>·</b>
+  </div></div>
+
+  <!-- HOW IT WORKS -->
+  <section class="ch-sec" id="how">
+    <div class="sec-kicker">MISSION PROFILE</div>
+    <h2 class="sec-title reveal">HOW IT WORKS</h2>
+    <ol class="steps">
+      <li class="step reveal" data-phase="enter">
+        <span class="step-tag">LIVE NOW</span>
+        <span class="step-n" aria-hidden="true">01</span>
+        <h3>ENTER</h3>
+        <p>Post videos about the game. Any style: an edit, a reaction, a review, an ad.</p>
+        <div class="step-when" data-c="whenEnter">BY DEC 20</div>
+      </li>
+      <li class="step reveal" data-phase="pick">
+        <span class="step-tag">LIVE NOW</span>
+        <span class="step-n" aria-hidden="true">02</span>
+        <h3>THE FIVE</h3>
+        <p>The five creators with the most total views go through. Real views only.</p>
+        <div class="step-when" data-c="whenPick">DEC 21</div>
+      </li>
+      <li class="step reveal" data-phase="sell">
+        <span class="step-tag">LIVE NOW</span>
+        <span class="step-n" aria-hidden="true">03</span>
+        <h3>SELL</h3>
+        <p>Each of the five gets a referral code and a link. Every copy sold through them counts.</p>
+        <div class="step-when" data-c="whenSell">DEC 22 – JAN 11</div>
+      </li>
+      <li class="step reveal" data-phase="win">
+        <span class="step-tag">RESULT</span>
+        <span class="step-n" aria-hidden="true">04</span>
+        <h3>WIN</h3>
+        <p>Most copies sold takes the prize.</p>
+        <div class="step-when" data-c="prize">$1,000</div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- THE FIVE -->
+  <section class="ch-sec" id="five">
+    <div class="sec-kicker">LIVE BOARD</div>
+    <h2 class="sec-title reveal">THE FIVE</h2>
+    <p class="ch-lead" id="board-note">Five slots. Nobody has been picked yet.</p>
+    <ol class="slots reveal" id="slots"></ol>
+  </section>
+
+  <!-- THE PACK -->
+  <section class="ch-sec" id="pack">
+    <div class="pack-grid">
+      <div class="pack-shots reveal" aria-hidden="true">
+        <img src="img/kies.jpg" alt="" loading="lazy">
+        <img src="img/g1.jpg" alt="" loading="lazy">
+        <img src="img/holdout-2.jpg" alt="" loading="lazy">
+        <img src="img/g4.jpg" alt="" loading="lazy">
+      </div>
+      <div class="pack-in">
+        <div class="sec-kicker">FREE // NO SIGN-UP</div>
+        <h2 class="sec-title reveal">THE CLIP PACK</h2>
+        <p class="ch-lead">Everything you need to make your video. Cut it, crop it upright, add your own music, text and voice.</p>
+        <ul class="kie-list">
+          <li><b>25 GAMEPLAY CLIPS</b><span>clean, 1080p, the game's own sound</span></li>
+          <li><b>THE TRAILER</b><span>one minute</span></li>
+          <li><b>48 VOICE FILES</b><span>the crew's lines and the chant</span></li>
+          <li><b>18 PICTURES</b><span>icon, key art, screenshots</span></li>
+        </ul>
+        <div class="h-actions pack-actions">
+          <a class="btn btn-main" href="#pack" data-pack target="_blank" rel="noopener"><span class="btn-arrow">&#9654;</span> OPEN THE CLIP PACK</a>
+        </div>
+        <p class="buy-small">Opens in Google Drive. Want to play it first? <a class="u" href="index.html#buy">The game is $5.</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO ENTER -->
+  <section class="ch-sec" id="enter">
+    <div class="sec-kicker center">ENTRY FORM C-01</div>
+    <h2 class="sec-title center reveal">HOW TO ENTER</h2>
+    <div class="ch-card reveal">
+      <ol class="checks">
+        <li>Make videos about the game, with the clip pack or your own gameplay.</li>
+        <li>Put these in the caption: <span class="tags" id="tags">#JupiterIncident2011 #contest</span> <button class="copy" id="copy" type="button">COPY</button></li>
+        <li data-if="handle">Tag <b data-c="handle"></b> so we can find it.</li>
+        <li>Post them by <b data-c="entryBy">the deadline</b>.</li>
+      </ol>
+      <p class="buy-small">You can enter with more than one video. Keep your entry videos public until the challenge ends. You do not have to buy the game to enter.</p>
+    </div>
+  </section>
+
+  <!-- THE PRIZE -->
+  <section class="ch-sec ch-prize" id="prize">
+    <div class="sec-kicker center">THE PAYOUT</div>
+    <div class="prize-num glitch reveal" data-c="prize" data-text="$1,000">$1,000</div>
+    <p class="prize-to center">TO THE FINALIST WHO SELLS THE MOST COPIES</p>
+    <ul class="prize-lines reveal">
+      <li data-if="minSales"><b>FULL PRIZE</b><span>from <span data-c="minSales">150</span> counted sales. With fewer, the winner gets <span data-c="perSaleUnder">$4</span> for every sale.</span></li>
+      <li data-if="commission"><b>EVERY FINALIST</b><span>earns <span data-c="commission">$1</span> for each of their own sales, win or lose.</span></li>
+      <li data-if="second"><b>SECOND PLACE</b><span><span data-c="second">$100</span>, with at least <span data-c="secondMin">40</span> counted sales.</span></li>
+      <li data-if="third"><b>THIRD PLACE</b><span><span data-c="third">$50</span>, with at least <span data-c="thirdMin">20</span> counted sales.</span></li>
+      <li data-if="resultsBy"><b>WINNER NAMED</b><span>on <span data-c="handle">this page</span> by <span data-c="resultsLong">the end of the month</span>.</span></li>
+      <li><b>PAID BY</b><span><span data-c="payBy">PayPal</span>, within <span data-c="payDays">21</span> days after the sales period ends, once refunds are settled.</span></li>
+    </ul>
+  </section>
+
+  <!-- RULES -->
+  <section class="faq ch-rules" id="rules">
+    <div class="sec-kicker">THE RULES</div>
+    <details open><summary>Who can enter</summary><p>Anyone <span data-if="minAge"><span data-c="minAge">18</span> or older </span>with their own public account in good standing. You do not have to buy the game: the clip pack is free. Open worldwide.</p></details>
+    <details><summary>Your entry videos</summary><p>Any style: an edit, a reaction, a review, an ad. Use the clip pack or your own gameplay. <span data-if="handle">Tag <span data-c="handle"></span> and add </span><span data-c="hashtag">#JupiterIncident2011</span> so we can find it. Add #contest to the caption, so viewers know it is an entry. Keep your entry videos public until the challenge ends. The deadline is <span data-c="entryBy">the entry deadline</span>.</p></details>
+    <details><summary>How the five are picked</summary><p>By total views on all their entry videos at the entry deadline. If two are tied, the one with more likes goes through. Bought or fake views, likes or followers get an entry removed. Our pick is final. The five are named on <span data-c="pickLong">the day after</span>.</p></details>
+    <details><summary>Counting sales</summary><p>Each finalist gets a referral code and a link with the code in it, like playjupiter2011.com/?ref=YOURNAME, plus a free copy of the game. A sale counts when someone buys through your link, or types your code on our website, between <span data-c="salesLong">the start and the end of the sales period</span> and does not get a refund. Buying it yourself, or having the same person buy it again and again, does not count. We count from our payment records and share each finalist's own number with them once a week.</p></details>
+    <details><summary>The prize</summary><p><span data-c="prize">$1,000</span> to the finalist with the most counted sales.<span data-if="minSales"> The full prize is paid if the winner has at least <span data-c="minSales">150</span> counted sales; with fewer, the winner gets <span data-c="perSaleUnder">$4</span> for every counted sale.</span><span data-if="commission"> Every finalist also earns <span data-c="commission">$1</span> for each of their own counted sales, win or lose.</span><span data-if="second"> <span data-c="second">$100</span> for second place<span data-if="third"> and <span data-c="third">$50</span> for third</span>. Second place needs at least <span data-c="secondMin">40</span> counted sales<span data-if="third"> and third place at least <span data-c="thirdMin">20</span></span>.</span><span data-if="resultsBy"> The winner is announced on <span data-c="handle">this page</span> by <span data-c="resultsLong">the end of the month</span>.</span></p></details>
+    <details><summary>Getting paid</summary><p>By <span data-c="payBy">PayPal</span> within <span data-c="payDays">21</span> days after the sales period ends, once refunds are settled. Any tax on what you earn is yours to handle. For larger amounts we may need your name and tax details before we can pay.</p></details>
+    <details><summary>Rules for every post</summary><p>During the sales period you are being paid, so label each post: #ad or the platform's paid-partnership switch. No hate, harassment or anything that breaks the platform's own rules. Do not sell or re-upload the clip pack.</p></details>
+    <details><summary>The small print</summary><p>You keep your videos. By entering you let us repost your entry with credit to you. We may remove anyone who cheats, and we may change the dates or cancel the challenge if something goes wrong (for example, fraud). We will say so on <span data-c="handle">this page</span>. This challenge is not run, sponsored or endorsed by TikTok, Instagram or YouTube.</p></details>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-title">THE 2011 JUPITER INCIDENT</div>
+  <div class="foot-links"><a href="index.html">THE GAME</a><a href="#pack" data-pack target="_blank" rel="noopener">CLIP PACK</a><a href="" data-contact hidden>CONTACT</a></div>
+  <p class="foot-legal">Not run, sponsored or endorsed by TikTok, Instagram or YouTube.</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/challenge-config.js"></script>
+<script src="js/challenge.js"></script>
+</body>
+</html>

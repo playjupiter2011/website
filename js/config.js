@@ -12,7 +12,12 @@ window.SITE = {
   // Empty since 2026-12-12: the game is out, the buttons say BUY NOW (a date in the future would make them PRE-ORDER).
   launch: '',
 
-  // Not used by the site: the download is never shown on a page. Every buyer gets the download link by email.
+  // true once every buyer is emailed their download link automatically (the Zapier rule: a Stripe payment sends a Gmail).
+  // The site then says so and shows phone visitors: buy now, we email your download, play on your PC.
+  // Keep it false while that email is not being sent: the site must not promise it.
+  emailDelivery: true,
+
+  // Not used by the site: the download is never shown on a page.
   // Leave both empty.
   downloadUrl: '',
   downloadSize: '',

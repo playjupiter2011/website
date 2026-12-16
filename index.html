@@ -58,6 +58,8 @@
         <a class="btn btn-main" href="#buy" data-buy><span class="btn-arrow">&#9654;</span> <span data-buy-label>BUY NOW — $5</span></a>
         <a class="btn btn-ghost" href="#trailer">WATCH THE FOOTAGE</a>
       </div>
+      <!-- for a visitor on a phone, once buyers are emailed their link (config.js, emailDelivery) -->
+      <div class="phone-how" data-phone-how hidden><b>ON YOUR PHONE?</b><span>1 · BUY ON YOUR PHONE</span><span>2 · CHECK YOUR EMAIL</span><span>3 · PLAY ON YOUR PC</span></div>
       <div class="h-meta"><span data-launch-line>WINDOWS · FIRST-PERSON · FOUND FOOTAGE</span></div>
     </div>
     <div class="scroll-cue">SCROLL TO REVIEW THE FILES<i></i></div>
@@ -215,7 +217,16 @@
         <div><b id="cd-d">0</b><span>DAYS</span></div><div><b id="cd-h">00</b><span>HRS</span></div><div><b id="cd-m">00</b><span>MIN</span></div><div><b id="cd-s">00</b><span>SEC</span></div>
       </div>
       <a class="btn btn-main btn-big" href="#buy" data-buy><span class="btn-arrow">&#9654;</span> <span data-buy-label>BUY NOW — $5</span></a>
+      <!-- for a visitor on a phone, once buyers are emailed their link (config.js, emailDelivery) -->
+      <div class="phone-how" data-phone-how hidden><b>ON YOUR PHONE?</b><span>1 · BUY ON YOUR PHONE</span><span>2 · CHECK YOUR EMAIL</span><span>3 · PLAY ON YOUR PC</span></div>
       <div class="buy-small" data-buy-note>Secure checkout by Stripe. Your download link is shown right after you pay.</div>
+      <!-- a creator's referral code, typed by hand: shown only while the challenge has finalists (js/challenge-config.js). No discount: it says who sent the buyer. -->
+      <form class="code" id="code" hidden>
+        <label for="code-in">CREATOR CODE</label>
+        <input id="code-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="OPTIONAL">
+        <button type="submit">APPLY</button>
+        <div class="code-note" id="code-note" role="status"></div>
+      </form>
       <ul class="specs">
         <li><span>SYSTEM</span>Windows 10 or 11, 64-bit</li>
         <li><span>GRAPHICS</span>Best with a graphics card of its own</li>
@@ -229,7 +240,7 @@
   <!-- FAQ -->
   <section class="faq" data-room="QUESTIONS">
     <div class="sec-kicker">QUESTIONS</div>
-    <details><summary>How do I get the game after I pay?</summary><p>Right after you pay, the page shows your private download link: save it. Stripe also emails you a receipt. The download is a .zip file of about 210 MB: unpack it first (right-click, <b>Extract All</b>), then open the folder and start the game. Nothing is installed. Lost your link? Write to us from the email address you paid with.</p></details>
+    <details><summary>How do I get the game after I pay?</summary><p>Right after you pay, the page shows your private download link: save it.<span data-email-line hidden> We also email the link to you, so you can buy on your phone and download it on your PC.</span> Stripe also emails you a receipt. The download is a .zip file of about 210 MB: unpack it first (right-click, <b>Extract All</b>), then open the folder and start the game. Nothing is installed. Lost your link? Write to us from the email address you paid with.</p></details>
     <details><summary>Windows says "Windows protected your PC". Is that normal?</summary><p>Yes. Windows shows that for games from small studios that aren't on its list yet. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
     <details><summary>Google Drive says it can't scan the file for viruses. Is that normal?</summary><p>Yes. Drive says that about every file this big. Click <b>Download anyway</b>.</p></details>
     <details><summary>Will it run on my computer?</summary><p>It needs Windows 10 or 11 (64-bit), a keyboard and a mouse. It was built and tested on a gaming PC and runs best with a graphics card of its own. On a slower computer it lowers its picture quality by itself and tells you. If it doesn't run for you, write to us.</p></details>
@@ -248,6 +259,7 @@
 </footer>
 
 <script src="js/config.js"></script>
+<script src="js/challenge-config.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

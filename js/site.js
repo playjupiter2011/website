@@ -11,6 +11,14 @@
   // so each payment in the Stripe dashboard shows which creator sent the buyer. Letters, digits, - and _ only.
   let ref = (new URLSearchParams(location.search).get('ref') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
   try { if (ref) localStorage.setItem('ref', JSON.stringify([ref, Date.now()])); else { const s = JSON.parse(localStorage.getItem('ref') || 'null'); if (s && Date.now() - s[1] < 30 * 864e5) ref = s[0]; } } catch (e) {}
+  // the challenge's finalists and their referral codes (js/challenge-config.js): a code is the finalist's `code`, or their name
+  // without the @. However a visitor spells it, Stripe gets the one spelling, so a creator's sales are counted under one name.
+  const codes = new Map();
+  for (const f of (window.CHALLENGE || {}).finalists || []) {
+    const code = String(f.code || f.name || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+    if (code) codes.set(code.toLowerCase(), { code, name: String(f.name || code) });
+  }
+  if (codes.has(ref.toLowerCase())) ref = codes.get(ref.toLowerCase()).code;
   const launch = C.launch ? new Date(C.launch) : null;
   const launched = launch && !isNaN(launch) ? Date.now() >= launch.getTime() : false;
   $$('[data-price]').forEach((e) => (e.textContent = C.price || '$5'));
@@ -18,11 +26,36 @@
     if (live) { a.href = C.stripeLink + (ref ? (C.stripeLink.includes('?') ? '&' : '?') + 'client_reference_id=' + ref : ''); a.rel = 'noopener'; }
     else if (a.classList.contains('btn')) { a.classList.add('soon'); a.addEventListener('click', (e) => e.preventDefault()); }
   });
+  // the CREATOR CODE box: there only while there are codes to take. A code typed here does what a creator's link does.
+  const box = $('#code');
+  if (box && live && codes.size) {
+    const input = $('#code-in'), note = $('#code-note');
+    const say = (text, bad) => { note.textContent = text; note.classList.toggle('bad', !!bad); };
+    const applied = (c) => say('CODE APPLIED · THIS SALE COUNTS FOR ' + c.name.toUpperCase());
+    box.hidden = false;
+    if (codes.has(ref.toLowerCase())) { input.value = ref; applied(codes.get(ref.toLowerCase())); }
+    box.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const typed = input.value.replace(/[^A-Za-z0-9_-]/g, ''), c = codes.get(typed.toLowerCase());      // typed with the @ or a dot: still theirs
+      if (!typed) return say('');
+      if (!c) return say('NO CREATOR HAS THAT CODE · CHECK THE SPELLING', true);
+      ref = c.code; input.value = c.code;
+      try { localStorage.setItem('ref', JSON.stringify([ref, Date.now()])); } catch (err) { /* private browsing: the code still holds for this visit */ }
+      $$('[data-buy]').forEach((a) => { a.href = C.stripeLink + (C.stripeLink.includes('?') ? '&' : '?') + 'client_reference_id=' + ref; });
+      applied(c);
+    });
+  }
   const soonText = launch && !isNaN(launch) ? 'COMING ' + launch.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }).toUpperCase() : 'COMING SOON';
   // a payment link before the launch date is a pre-order
   const pre = live && launch && !isNaN(launch) && !launched;
   $$('[data-buy-label]').forEach((e) => (e.textContent = live ? (pre ? 'PRE-ORDER — ' : 'BUY NOW — ') + (C.price || '$5') : soonText));
   if (pre) $$('[data-buy-note]').forEach((e) => (e.textContent = 'Secure checkout by Stripe. Pre-orders get the download link by email on launch day.'));
+  // buyers are emailed their download link as well (config.js, emailDelivery): the site then says so, and shows a visitor
+  // on a phone the three steps (buy now, the download comes by email, play on the PC)
+  if (live && !pre && C.emailDelivery) {
+    $$('[data-phone-how], [data-email-line]').forEach((e) => (e.hidden = false));
+    $$('[data-buy-note]').forEach((e) => (e.textContent = 'Secure checkout by Stripe. Your download link is shown right after you pay, and emailed to you.'));
+  }
   if (!live) $$('.btn-arrow').forEach((e) => (e.innerHTML = '&#9679;'));
   if (launch && !isNaN(launch) && !launched) {
     $$('[data-launch-line]').forEach((e) => (e.textContent = 'LAUNCHES ' + launch.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }).toUpperCase() + ' · WINDOWS · FOUND FOOTAGE'));
