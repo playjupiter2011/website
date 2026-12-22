@@ -2,7 +2,7 @@
 // It follows the rules in the Google Doc "Creator Challenge Rules": change the Doc first, then this file.
 window.CHALLENGE = {
   // true: a strip across the page says DRAFT. Set to false on the day the challenge is announced.
-  draft: true,
+  draft: false,
 
   // The money. The first prize is paid whatever the number of sales (minSales and perSaleUnder are 0), and the page says WIN.
   // To make the full prize need a number of sales, set both, for example minSales: 230 and perSaleUnder: 4 (with fewer,
@@ -23,11 +23,11 @@ window.CHALLENGE = {
   minAge: 0,
 
   // The dates, in Eastern time (-05:00).
-  entryDeadline: '2027-01-03T23:59:00-05:00',   // the last moment to post an entry
-  pickDay: '2027-01-04T12:00:00-05:00',         // the five are named
-  salesFrom: '2027-01-05T00:00:00-05:00',       // sales start to count
-  salesTo: '2027-01-25T23:59:00-05:00',         // sales stop counting
-  resultsBy: '2027-01-28T12:00:00-05:00',       // the winner is announced by this day ('' hides that line)
+  entryDeadline: '2027-01-10T23:59:00-05:00',   // the last moment to post an entry
+  pickDay: '2027-01-11T12:00:00-05:00',         // the five are named
+  salesFrom: '2027-01-12T00:00:00-05:00',       // sales start to count
+  salesTo: '2027-02-01T23:59:00-05:00',         // sales stop counting
+  resultsBy: '2027-02-04T12:00:00-05:00',       // the winner is announced by this day ('' hides that line)
 
   // How we find an entry. handle: the account creators tag, like '@playjupiter2011' ('' hides that step).
   hashtag: '#JupiterIncident2011Game',
