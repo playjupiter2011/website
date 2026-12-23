@@ -70,7 +70,7 @@
     $('#board-note').textContent =
       p === 'enter' ? 'Five slots. Entries are open' + (ok(T.enter) ? ' until ' + long(T.enter) : '') + '.'
       : p === 'pick' ? (five.length ? 'The five are in. Selling starts ' + long(T.from) + '.' : 'Entries are closed. The five are being picked.')
-      : p === 'sell' ? 'Copies sold through each finalist\'s own link and code. Updated about once a week.'
+      : p === 'sell' ? 'Copies sold through each finalist\'s own link and code.'
       : (five.length && five[0].sales > 0 ? five[0].name + ' sold the most copies.' : 'The challenge is over.');
   };
 
