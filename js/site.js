@@ -74,6 +74,13 @@
     v.src = C.trailer; v.controls = true; v.playsInline = true; v.preload = 'metadata'; v.poster = 'img/hero.jpg';
     $('#player').replaceChildren(v);
   }
+  // the creator challenge (js/challenge-config.js): its button is there while entries are open, with the prize and the last day
+  const K = window.CHALLENGE, closes = K && K.entryDeadline ? new Date(K.entryDeadline) : null;
+  if (K && !K.draft && closes && Date.now() < closes.getTime()) {
+    $$('[data-contest-label]').forEach((e) => (e.textContent = 'WIN $' + Number(K.prize).toLocaleString('en-US') + ' CONTEST'));
+    $$('[data-contest-by]').forEach((e) => (e.textContent = 'ENTER BY ' + closes.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }).toUpperCase()));
+    $$('[data-contest]').forEach((e) => (e.hidden = false));
+  }
   if (C.tiktok) $$('[data-tiktok]').forEach((a) => { a.href = C.tiktok; a.hidden = false; a.target = '_blank'; a.rel = 'noopener'; });
   if (C.contact) {
     const href = C.contact.includes('@') && !C.contact.startsWith('mailto:') ? 'mailto:' + C.contact : C.contact;

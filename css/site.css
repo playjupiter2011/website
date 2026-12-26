@@ -74,6 +74,10 @@ em { font-style: normal; color: var(--amber); }
 .btn-main { background: var(--ink); color: #000; box-shadow: 0 0 24px rgba(228, 231, 226, 0.25); }
 .btn-main:hover { background: #fff; box-shadow: 0 0 40px rgba(255, 255, 255, 0.45); transform: translateY(-2px); }
 .btn-ghost:hover { background: rgba(228, 231, 226, 0.1); }
+.btn-contest { border-color: var(--amber); color: var(--amber); background: rgba(0, 0, 0, 0.45); }
+.btn-contest:hover { background: var(--amber); color: #000; box-shadow: 0 0 32px rgba(216, 184, 74, 0.4); transform: translateY(-2px); }
+.btn-contest[hidden] { display: none; }
+.h-contest-note { margin-top: 0.9em; color: var(--amber); font-size: 0.9em; letter-spacing: 0.12em; }
 .btn-arrow { font-size: 0.75em; }
 .btn.soon { background: transparent; color: var(--ink); cursor: default; box-shadow: none; transform: none; }
 .btn-big { font-size: 1.5em; padding: 0.6em 1.6em; }
